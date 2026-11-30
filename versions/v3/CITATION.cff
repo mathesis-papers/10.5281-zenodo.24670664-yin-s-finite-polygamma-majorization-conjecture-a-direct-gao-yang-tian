@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it."
+title: "Yin's finite polygamma majorization conjecture: a direct Gao–Yang–Tian specialization and a unique-minimum theorem"
+authors:
+  - name: "Haobo Ma"
+  - name: "Wenlin Zhang"
+date-released: "2026-11-30"
+version: "3"
+url: "https://mathesis-omega-research.apps.chrono-ai.fun/papers/yin-polygamma-majorization-refutation?version=3"
+license: "CC-BY-4.0"

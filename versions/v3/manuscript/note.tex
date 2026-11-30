@@ -1,0 +1,680 @@
+% Mathesis LaTeX template for research papers and short notes.
+% Shared typography: A4, 11pt, one column, 1in margins, Latin Modern,
+% and a common counter for mathematical environments.
+% Replace the upper-case placeholders and adapt the sections to the argument.
+% There is no required page count, section count or coverage table.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Yin's finite polygamma majorization conjecture},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Finite polygamma quotients and their minima; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dd}{\,\mathrm d}
+\title{Yin's finite polygamma majorization conjecture:\newline
+a direct Gao--Yang--Tian specialization\newline
+and a unique-minimum theorem}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{November 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Li Yin's Conjecture~4.1 (\emph{Journal of Mathematical Inequalities}
+\textbf{16} (2022), p.~920) fails for finite cutoff: the general failure
+of monotonicity is a divided-difference specialization of Yang--Tian
+(2023), with the two-factor case following from Gao (2010, 2019).
+We prove that at cutoff one every strictly majorized two-factor
+quotient decreases to a unique minimum and then increases. The orders
+$(2,2)$ and $(3,1)$ yield the exact witness $54/85<2450/3783$ at
+$x=1,2$ when $p=k=1$, and the minimum $(3-\sqrt3)/2$.
+We give a direct strictness proof, the exact image $[M,C)$,
+the $x^{-2}$ tail coefficient and the noncommuting iterated limits.
+The conjectured lower bound nevertheless holds strictly by a
+log-concavity specialization of Yang (2025).
+\end{abstract}
+
+\section{The finite functions and the result}
+For real $k>0$, $x>0$, and $p$ a positive integer (it is the upper
+summation limit in the definition), put
+\begin{equation}\label{eq:psi}
+ \psi_{p,k}(x)=\frac{\log(pk)}{k}-\sum_{j=0}^p\frac{1}{x+jk},
+ \qquad
+ \psi_{p,k}^{(r)}(x)=\frac{\mathrm d^r}{\mathrm dx^r}\psi_{p,k}(x).
+\end{equation}
+These are the definitions preceding and in (1.5) of Yin~\cite{Yin2022},
+p.~916. For every positive integer $r$, differentiation of this finite sum gives
+\begin{equation}\label{eq:derivative}
+ \psi_{p,k}^{(r)}(x)=(-1)^{r+1}r!S_{r+1}(x),
+ \qquad S_s(x)=\sum_{j=0}^p(x+jk)^{-s}\quad(s>0).
+\end{equation}
+In particular, all positive-order derivatives are nonzero.
+The two representations printed in (1.6) of \cite{Yin2022} have opposite
+signs. Formula \eqref{eq:derivative} follows from \eqref{eq:psi}; a simultaneous
+sign reversal of all factors cancels in the equal-length quotients below.
+
+For tuples $a,b\in\N_{>0}^n$, let $a_{[1]}\ge\cdots\ge a_{[n]}$ and
+$b_{[1]}\ge\cdots\ge b_{[n]}$ denote their decreasing rearrangements.
+We write $a\prec b$ when these rearrangements differ,
+\[
+ \sum_{i=1}^h a_{[i]}\le\sum_{i=1}^h b_{[i]}
+ \quad(1\le h<n),\qquad
+ \sum_{i=1}^n a_i=\sum_{i=1}^n b_i.
+\]
+Put
+\begin{equation}\label{eq:quotient}
+ Q_{a;b,p,k}(x)=\frac{\prod_{i=1}^n\psi_{p,k}^{(a_i)}(x)}
+ {\prod_{i=1}^n\psi_{p,k}^{(b_i)}(x)},\qquad
+ C_{a;b}=\frac{\prod_{i=1}^n a_i!}{\prod_{i=1}^n b_i!},\qquad
+ D_{a;b}=\frac{\prod_{i=1}^n(a_i-1)!}{\prod_{i=1}^n(b_i-1)!}.
+\end{equation}
+On p.~916, Yin~\cite{Yin2022} defines only $a\succ b$, the reverse-symbol
+relation meaning that $a$ strictly majorizes $b$. The symbol $\prec$ in
+Conjecture~4.1 is its converse: on the other reading, strict majorization
+and strict concavity of $\log t$ give $\prod_i a_i<\prod_i b_i$,
+so $C_{a;b}<D_{a;b}$ and the asserted interval $(D_{a;b},C_{a;b})$ is empty.
+Conjecture 4.1 asserts that this quotient decreases onto the open interval
+\begin{equation}\label{eq:posed-range}
+ (D_{a;b},C_{a;b}).
+\end{equation}
+Yin's Theorem 1.1 is the two-order assertion. For ordinary polygamma
+functions, Qi \cite{Qi2022}, Theorems 11 and 12, proves the three-function
+and two-order decreases by Laplace transforms, as cited by Yin.
+Finite truncation changes the endpoint at infinity. The general failure
+of monotonicity follows by specialization from Yang--Tian \cite{YangTian2023},
+Theorem~5(ii), Lemma~10 and Remark~11. For two factors, the same conclusion
+follows from Gao's divided-difference bound
+\cite[Theorem~1.2(2)(a), Section~3]{Gao2010}, also in the journal version
+\cite[Theorem~1.1(2)(a), pp.~2--3]{Gao2019}, together with the finite
+strictness and endpoints below. We give these details directly,
+identify the exact image $[M,C_{a;b})$, compute the quadratic tail and
+show why the iterated limits differ. Theorem~\ref{thm:unique} proves
+the cutoff-one shape and sharp minimum; \eqref{eq:witness} gives an
+exact rational witness to failure of Yin's Theorem~1.1. The 2018
+four-factor theorem of Yin, Huang, Song and Dou is contradicted by the
+same mechanism, with its own rational witness \eqref{eq:four-witness}.
+
+Here is the exact connection. Write $d=p+1$, $z=x/k$, and use the
+divided difference of \cite[(1)]{YangTian2023}:
+\[
+ \varphi_n^{[d,0]}(z)
+  =(-1)^{n-1}\frac{\psi^{(n-1)}(z+d)-\psi^{(n-1)}(z)}{d}.
+\]
+The ordinary-polygamma recurrence gives
+\[
+ |\psi_{p,k}^{(r)}(x)|=d\,k^{-r-1}\varphi_{r+1}^{[d,0]}(x/k),\qquad
+ Q_{a;b,p,k}(x)=\frac{\prod_i\varphi_{a_i+1}^{[d,0]}(z)}
+                         {\prod_i\varphi_{b_i+1}^{[d,0]}(z)}.
+\]
+The common factors cancel because lengths and total orders agree.
+Adding one to all orders preserves majorization, and their gamma-factor
+normalization becomes $C_{a;b}$. Since $d\ge2$, their $|r-s|>1$ branch
+applies. Remark~11's equal-endpoint argument needs nonconstancy: at unit
+shift $\varphi_n^{[1,0]}(z)=(n-1)!z^{-n}$ gives constant balanced quotients.
+The strict inequality below supplies that condition in the present regime.
+Our proof isolates this strictness using finite moments. The stronger
+cutoff-one shape statement is Theorem~\ref{thm:unique}.
+
+\begin{theorem}\label{thm:all}
+Let $p\ge1$ be an integer, $k>0$, $n\ge2$, and
+$a,b\in\N_{>0}^n$ with $a\prec b$. Then
+\begin{equation}\label{eq:all}
+ 0<Q_{a;b,p,k}(x)<C_{a;b}\quad(x>0),\qquad
+ \lim_{x\to0^+}Q_{a;b,p,k}(x)
+ =\lim_{x\to\infty}Q_{a;b,p,k}(x)=C_{a;b}.
+\end{equation}
+The quotient is neither nonincreasing nor nondecreasing. There is a number
+$M_{a;b,p,k}\in(0,C_{a;b})$ such that its image is exactly
+$[M_{a;b,p,k},C_{a;b})$, and its minimum is attained at a positive argument.
+If the rearrangements of $a$ and $b$ coincide instead, the quotient is
+identically $C_{a;b}=1$.
+\end{theorem}
+
+\begin{proof}
+The equality of the total orders makes the signs in
+\eqref{eq:derivative} cancel. Thus
+\begin{equation}\label{eq:moment-product}
+ \frac{Q_{a;b,p,k}(x)}{C_{a;b}}
+ =\frac{\prod_i S_{a_i+1}(x)}{\prod_i S_{b_i+1}(x)}.
+\end{equation}
+Fix $x>0$, put $u_j=(x+jk)^{-1}$, and set
+$\Phi(t)=\log\sum_{j=0}^p u_j^{t+1}$ for real $t\ge1$.
+With $\pi_j(t)=u_j^{t+1}/\sum_{h=0}^p u_h^{t+1}$,
+\[
+ \Phi''(t)=\sum_j \pi_j(t)(\log u_j)^2
+       -\left(\sum_j \pi_j(t)\log u_j\right)^2>0.
+\]
+Indeed, these positive weights sum to one, and the displayed expression
+is the weighted variance of the numbers $\log u_j$. It is strictly positive
+because $u_0\ne u_1$.
+
+Here is a direct majorization comparison, including its strictness.
+Let $L=\max_i\{a_i,b_i\}$, write $(z)_+=\max\{z,0\}$ and
+$H_v(t)=\sum_i(v_i-t)_+$ for $v=a,b$. Since
+\[
+ H_v(t)=\max_{0\le h\le n}
+       \left(\sum_{i=1}^h v_{[i]}-ht\right),
+\]
+the prefix inequalities imply $H_a(t)\le H_b(t)$ for all $t$.
+Their difference is positive on some subinterval of $(1,L)$: otherwise
+the two continuous piecewise-linear functions agree, and their slopes
+$-\#\{i:v_i>t\}$ between consecutive integers give identical
+multiplicities for all orders greater than one; the equal lengths then
+give the same multiplicity of one, contradicting distinct rearrangements.
+For $1\le r\le L$, integration twice gives
+\[
+ \Phi(r)=\Phi(1)+(r-1)\Phi'(1)+\int_1^L(r-t)_+\Phi''(t)\dd t.
+\]
+Summing this identity over $a$ and $b$, and using equal length and equal
+total order, yields
+\[
+ \sum_i \Phi(b_i)-\sum_i \Phi(a_i)
+   =\int_1^L\bigl(H_b(t)-H_a(t)\bigr)\Phi''(t)\dd t>0.
+\]
+Together with \eqref{eq:moment-product}, this proves the strict bound.
+
+For $s>0$ introduce the normalized finite sum
+\[
+ F_s(x)=x^sS_s(x)=\sum_{j=0}^p\left(\frac{x}{x+jk}\right)^s.
+\]
+As $x\to0^+$, its zero-shift term is one and each of its other $p$ terms
+tends to zero, so $F_s(x)\to1$. As $x\to\infty$, every term tends to one,
+so $F_s(x)\to p+1$. The powers of $x$ in
+\eqref{eq:moment-product} cancel because
+$\sum_i(a_i+1)=\sum_i(b_i+1)$. At either endpoint the remaining products
+have the same number of factors. This proves both limits in \eqref{eq:all}.
+
+If $Q$ were nonincreasing, then $Q(x)\ge\lim_{y\to\infty}Q(y)=C_{a;b}$.
+If it were nondecreasing, then $Q(x)\ge\lim_{y\to0^+}Q(y)=C_{a;b}$.
+Both contradict its strict upper bound.
+
+To identify the image, choose $x_0>0$. Both endpoint limits exceed
+$Q(x_0)$. Thus outside some compact interval $[\delta,T]$ containing
+$x_0$, one has $Q(x)>Q(x_0)$. Continuity gives a global minimum on
+$[\delta,T]$, and this minimum is positive. The supremum is $C_{a;b}$
+by the endpoint limits, but it is not attained. The intermediate value
+theorem now gives precisely the claimed half-open interval. Equal
+rearrangements give identical products in \eqref{eq:quotient}.
+\end{proof}
+
+\begin{corollary}\label{cor:weighted}
+Let $0=d_0<d_1<\cdots<d_q$, where $q\ge1$, and let $w_0,\ldots,w_q>0$.
+For positive integer $r$ define
+\[
+ T_r(x)=(-1)^{r+1}r!\sum_{j=0}^q w_j(x+d_j)^{-r-1}.
+\]
+Replacing each derivative in \eqref{eq:quotient} by $T_r$ preserves every
+conclusion of Theorem~\ref{thm:all}. For the original equally spaced sums,
+\begin{equation}\label{eq:scale-tail}
+ \begin{split}
+ Q_{a;b,p,k}(x)&=Q_{a;b,p,1}(x/k),\\
+ \lim_{x\to\infty}x^2\left(1-\frac{Q_{a;b,p,k}(x)}{C_{a;b}}\right)
+ &=\frac{k^2p(p+2)}{24}\left(\sum_i b_i^2-\sum_i a_i^2\right)>0.
+ \end{split}
+\end{equation}
+Consequently the minimum value is independent of $k$.
+\end{corollary}
+\begin{proof}
+In the proof of Theorem~\ref{thm:all}, replace $S_s$ by
+$\sum_j w_j(x+d_j)^{-s}$. The same variance is strictly positive, now
+with weights proportional to $w_j(x+d_j)^{-t-1}$.
+The normalized sums tend to $w_0$ at zero and $\sum_j w_j$ at infinity;
+these constants cancel in equal-length quotients. The compactness and
+continuity arguments are unchanged.
+
+For the tail formula put $N=p+1$, $\mu=N^{-1}\sum_{j=0}^p jk=kp/2$,
+$\nu=N^{-1}\sum_{j=0}^p(jk)^2$, and
+$\sigma^2=\nu-\mu^2=k^2p(p+2)/12$.
+Taylor expansion of each of the finitely many summands gives, for fixed $s$,
+\[
+ S_s(x)=Nx^{-s}\left(1-\frac{s\mu}{x}
+                  +\frac{s(s+1)\nu}{2x^2}+O(x^{-3})\right).
+\]
+Taking logarithms gives
+\[
+ \log S_s=\log N-s\log x-\frac{s\mu}{x}
+                 +\frac{s^2\sigma^2+s\nu}{2x^2}+O(x^{-3}).
+\]
+In the difference of the sums for $s=a_i+1$ and $s=b_i+1$, all terms
+linear in $s$ cancel. Hence
+$\log(Q/C)=-\sigma^2(\sum_i b_i^2-\sum_i a_i^2)/(2x^2)+O(x^{-3})$,
+which implies the limit. The square-sum difference is positive by the
+positive-part comparison above applied to $t\mapsto t^2$.
+Finally $S_s(x;k)=k^{-s}S_s(x/k;1)$; the powers of $k$ cancel just as the
+powers of $x$ did in \eqref{eq:moment-product}. The change $x\mapsto x/k$
+is a bijection of $(0,\infty)$, so the minimum value does not change.
+\end{proof}
+
+The weighted upper bound also follows from Yang~\cite[Theorem~2]{Yang2025}:
+the positive sum $K(t)=\sum_{j=0}^q w_je^{-d_jt}$ is log-convex by the
+variance formula, and its Laplace moments are
+\[
+ \int_0^\infty t^rK(t)e^{-xt}\dd t=r!\sum_{j=0}^q w_j(x+d_j)^{-r-1}
+ \qquad(r\text{ a positive integer}).
+\]
+On the bounded interval of positive orders between the smallest and
+largest tuple entries, these integrals converge for every $x>0$ and
+$t^rK(t)$ is bounded by a fixed exponential. Apply the theorem with $\theta=0$.
+
+\section{Explicit counterexamples and sibling statements}
+The finite and infinite cutoffs have different large-$x$ behavior. This
+also explains the limit passage mentioned in \cite[Remark~1.1]{Yin2022}.
+\begin{corollary}\label{cor:limits}
+Under the hypotheses of Theorem~\ref{thm:all}, $D_{a;b}<C_{a;b}$ and
+\[
+ \lim_{p\to\infty}\lim_{x\to\infty}Q_{a;b,p,k}(x)=C_{a;b},\qquad
+ \lim_{x\to\infty}\lim_{p\to\infty}Q_{a;b,p,k}(x)=D_{a;b}.
+\]
+\end{corollary}
+\begin{proof}
+For fixed $x>0$ and $s>1$, the finite sum $S_s(x)$ converges as $p\to\infty$
+to the positive sum $S_s^\infty(x)=\sum_{j=0}^\infty(x+jk)^{-s}$.
+The integral comparison for this decreasing summand gives
+\[
+ \frac{x^{1-s}}{k(s-1)}\le S_s^\infty(x)
+ \le x^{-s}+\frac{x^{1-s}}{k(s-1)}.
+\]
+Thus $x^{s-1}S_s^\infty(x)\to1/(k(s-1))$. Substitution into
+\eqref{eq:moment-product}, using equal length and equal total order,
+gives the second iterated limit as
+$C_{a;b}\prod_i b_i/\prod_i a_i=D_{a;b}$.
+The first limit follows from Theorem~\ref{thm:all}.
+Strict concavity of $\log t$, or the same positive-part integral applied
+to $-\log t$, gives $\prod_i a_i>\prod_i b_i$, proving $D_{a;b}<C_{a;b}$.
+\end{proof}
+
+\paragraph{The lower bound survives.}
+Under the hypotheses of Theorem~\ref{thm:all},
+\begin{equation}\label{eq:lower}
+ D_{a;b}<Q_{a;b,p,k}(x)\qquad(x>0),\qquad M_{a;b,p,k}>D_{a;b}.
+\end{equation}
+In particular the lower bound in Yin's (1.10) and its four-factor
+counterpart are valid, though the asserted monotonicity is not.
+To prove \eqref{eq:lower}, put $h=(p+1)k$ and define
+$K_{p,k}(t)=\sum_{j=0}^p e^{-jkt}=(1-e^{-ht})/(1-e^{-kt})$.
+For $t>0$,
+\[
+ (\log(tK_{p,k}(t)))''=-\frac1{t^2}
+       -\frac{h^2}{4\sinh^2(ht/2)}+\frac{k^2}{4\sinh^2(kt/2)}<0,
+\]
+because $\sinh(kt/2)>kt/2$. For real $r$ between the smallest and largest
+tuple entries, $t^rK_{p,k}(t)$ is bounded by $p+1$ on $(0,1]$ and by
+$(p+1)t^{\max_i\{a_i,b_i\}}$ on $[1,\infty)$; the latter is bounded by
+a constant times $e^t$. Its Laplace integral converges for $x>0$ and
+equals $r!S_{r+1}(x)$ at integer $r$. Since $1<1+\min_i\{a_i,b_i\}$,
+Yang's Theorem~2 \cite{Yang2025} applies with $\theta=1$ and gamma ratio $D_{a;b}$.
+Thus the difference between the product of the $a_i$ moments and
+$D_{a;b}$ times the product of the $b_i$ moments is completely monotone.
+In particular it is nonnegative and nonincreasing. If it vanished at
+some $x>0$, it would vanish thereafter, hence everywhere by real
+analyticity of the finite moments. This contradicts $Q(x)\to C_{a;b}>D_{a;b}$
+at zero. Division by the positive product and evaluation at an attained
+minimum give both assertions in \eqref{eq:lower}.
+
+\begin{corollary}\label{cor:family}
+For every $p\ge1$, $k>0$, $m\ge2$ and $n\ge2$, take
+\[
+ a=(m,\ldots,m),\qquad b=(m-1,m+1,m,\ldots,m).
+\]
+Then $a\prec b$, $C_{a;b}=m/(m+1)$, and
+\begin{equation}\label{eq:family}
+ Q_{a;b,p,k}(x)=\frac{m}{m+1}
+       \frac{S_{m+1}(x)^2}{S_m(x)S_{m+2}(x)}.
+\end{equation}
+This quotient has all the nonmonotonicity and image properties of
+Theorem~\ref{thm:all}.
+\end{corollary}
+\begin{proof}
+The first $h<n$ decreasing-prefix sum of $b$ is $hm+1$, whereas that of
+$a$ is $hm$; both total sums are $nm$. The factorial ratio reduces to
+$(m!)^2/((m-1)!(m+1)!)=m/(m+1)$, and the other derivative factors cancel.
+For this family, put $u_j=(x+jk)^{-1}$. The strict bound also follows directly from
+\begin{equation}\label{eq:gram}
+ S_mS_{m+2}-S_{m+1}^2
+ =\sum_{0\le i<j\le p}u_i^m u_j^m(u_i-u_j)^2>0.
+\end{equation}
+Expanding the square gives the equality; the term $i=0,j=1$ is positive.
+\end{proof}
+
+Already $p=k=1$, $a=(2,2)$, $b=(1,3)$ gives the exact values
+\begin{equation}\label{eq:witness}
+ Q(1)=\frac{54}{85},\qquad Q(2)=\frac{2450}{3783},\qquad
+ Q(2)-Q(1)=\frac{3968}{321555}>0.
+\end{equation}
+This contradicts decrease both in Conjecture 4.1 and in Theorem 1.1 of
+\cite{Yin2022}. On p.~918 of that paper, the product of two finite sums
+is replaced by an unrestricted Cauchy convolution (with outer limit $p^2$):
+for total index $v$ the inner index must run from $\max(0,v-p)$ to
+$\min(p,v)$, and the outer limit is $2p$; the unrestricted inner range
+for all $v$ is valid only for the infinite sums.
+Appending any equal positive orders to both tuples
+leaves the same counterexample. The asserted open image
+\eqref{eq:posed-range} is replaced by the half-open image in
+Theorem~\ref{thm:all}; a sharp minimum for this example is given in
+Theorem~\ref{thm:unique}.
+
+\begin{corollary}\label{cor:four}
+For every integer $m\ge4$, the four-order quotient in Section 4, p.~919,
+of \cite{Yin2022}, also stated as Theorem 1.4 of
+Yin--Huang--Song--Dou~\cite{Yin2018}, is neither nonincreasing nor
+nondecreasing for finite $p\ge1$, $k>0$. Both its endpoint limits equal
+\begin{equation}\label{eq:four-constant}
+ B_m=\frac{(m!)^4}{(m-3)!(m-1)!(m+1)!(m+3)!}
+ =\frac{(m-2)(m-1)m^2}{(m+1)^2(m+2)(m+3)}.
+\end{equation}
+Its image is $[M,B_m)$ for an attained $M\in(0,B_m)$.
+\end{corollary}
+\begin{proof}
+Use $a=(m,m,m,m)$ and $b=(m-3,m-1,m+1,m+3)$.
+The decreasing-prefix sums of $b$ exceed those of $a$ by $3,4,3$,
+respectively, and their total sums agree. Apply Theorem~\ref{thm:all}.
+The correct limit at infinity is $B_m$; the value printed in (4.1)
+of \cite{Yin2022} equals $D_{a;b}$.
+\end{proof}
+
+For the four-factor statement, at $p=k=1$ and $m=4$, direct substitution
+in \eqref{eq:moment-product} gives
+\begin{equation}\label{eq:four-witness}
+ \phi_{4,1,1}(1)=\frac{18974736}{248486875}<
+ \frac{3660250000}{47717711587}=\phi_{4,1,1}(2),
+\end{equation}
+where $\phi_{m,p,k}$ denotes the quotient of Corollary~\ref{cor:four}.
+This contradicts decrease in \cite[Theorem~1.4]{Yin2018}; the two-factor
+witness \eqref{eq:witness} is not an instance of that theorem.
+
+\begin{proposition}\label{prop:limit}
+For every positive integer $r$, finite integer $p\ge1$ and real $k>0$,
+\[
+ \lim_{x\to0^+}x^{r+1}\psi_{p,k}^{(r)}(x)=(-1)^{r+1}r!.
+\]
+\end{proposition}
+\begin{proof}
+Multiply \eqref{eq:derivative} by $x^{r+1}$ and use
+$F_{r+1}(x)\to1$. This replaces the value
+$(-1)^r(r-1)!/k$ printed in Lemma 2.2 of \cite{Yin2022}
+and Lemma 2.6 of \cite{Yin2018}.
+\end{proof}
+
+\section{A unique minimum at cutoff one}
+The endpoint and convexity arguments above give existence but not
+uniqueness of the minimum. At the smallest finite cutoff there is a
+stronger shape theorem for every two-order pair.
+
+\begin{theorem}\label{thm:unique}
+Let $p=1$, $k>0$, and let $R>u\ge v>S\ge1$ be integers with
+$u+v=R+S$. The quotient for $a=(u,v)$ and $b=(R,S)$ is strictly decreasing
+up to a unique positive argument $x_*$, and strictly increasing thereafter.
+In particular, its global minimum is unique. For $a=(2,2)$, $b=(3,1)$,
+\begin{equation}\label{eq:sharp}
+ x_* = \frac{k}{2}\left(\sqrt{3+2\sqrt3}-1\right),\qquad
+ \min_{x>0}Q_{a;b,1,k}(x)=\frac{3-\sqrt3}{2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $t=\log((x+k)/x)>0$, so $x=k/(e^t-1)$ is a decreasing bijection.
+The normalized quotient $q(t)=Q(x)/C_{a;b}$ is
+\[
+ q(t)=\frac{(1+e^{-(u+1)t})(1+e^{-(v+1)t})}
+              {(1+e^{-(R+1)t})(1+e^{-(S+1)t})}.
+\]
+Let $\alpha=(u-S)/2$, $\beta=(v-S)/2$, $\gamma=(R+1)/2$ and
+$\delta=(S+1)/2$, all positive. Factoring differences of hyperbolic
+cosines, and using $u+v=R+S$, gives
+\[
+ g(t):=1-q(t)=\frac{\sinh(\alpha t)\sinh(\beta t)}
+                       {\cosh(\gamma t)\cosh(\delta t)}>0.
+\]
+Its logarithmic derivative is
+\[
+ L(t)=\alpha\coth(\alpha t)+\beta\coth(\beta t)
+          -\gamma\tanh(\gamma t)-\delta\tanh(\delta t),
+\]
+and
+\[
+ L'(t)=-\frac{\alpha^2}{\sinh^2(\alpha t)}
+       -\frac{\beta^2}{\sinh^2(\beta t)}
+       -\frac{\gamma^2}{\cosh^2(\gamma t)}
+       -\frac{\delta^2}{\cosh^2(\delta t)}<0.
+\]
+As $t\to0^+$, $L(t)\sim2/t$, whereas
+$\lim_{t\to\infty}L(t)=\alpha+\beta-\gamma-\delta=-S-1<0$.
+There is exactly one zero $t_*$, with $g$ increasing before it and
+decreasing after it. Reversing the variable $x$ gives the stated shape
+for $Q=C(1-g)$.
+
+For the displayed example put $r=e^{-t}$ and
+$z=r+r^{-1}=2+k^2/[x(x+k)]>2$. Direct multiplication gives
+\[
+ g=\frac{z-2}{z(z^2-2)},\qquad
+ \frac{\mathrm dg}{\mathrm dz}
+ =\frac{-2(z-1)(z^2-2z-2)}{[z(z^2-2)]^2}.
+\]
+Its unique maximum on $z>2$ is at $z=1+\sqrt3$.
+Substitution into $Q=(2/3)(1-g)$ gives $(3-\sqrt3)/2$;
+solving $x(x+k)=k^2/(\sqrt3-1)$ gives \eqref{eq:sharp}.
+\end{proof}
+
+\paragraph{Open question.}
+For arbitrary finite cutoff $p$ and tuple length $n$, is every strictly
+majorized quotient strictly decreasing up to one positive minimizer and
+strictly increasing thereafter? For two factors, exact rational Sturm counts
+give one distinct positive derivative zero in each of the following grids,
+with all $R>u\ge v>S\ge1$, $u+v=R+S$, up to the stated maximum $R$:
+\[
+ \begin{array}{c|rrrrr}
+ p&2&3&4&6&10\\
+ \max R&12&12&10&8&5\\
+ \text{quadruples}&125&125&70&34&7.
+ \end{array}
+\]
+Scaling gives the same counts for every $k>0$. At $k=1$, put
+$P(x)=\prod_{j=0}^p(x+j)$ and clear the denominators with
+$P(x)^{r+1}S_{r+1}(x)=\sum_{j=0}^p(P(x)/(x+j))^{r+1}$.
+The powers of $P$ cancel in the balanced ratio. For its reduced polynomial
+ratio $N/V$, the counts use the Sturm sequence of $N'V-NV'$, omitting any root
+at zero. There are no positive poles. The nonzero derivative on either side
+of its unique root has constant sign; the strict bound and equal endpoint
+limits force the signs to be negative then positive. These counts do not
+establish the shape beyond the stated grids.
+
+\section{The related digamma conjecture}
+Conjecture 4.1 of \cite{Yin2018}, p.~11, asserts that for $k\ge1$
+the function below is strictly decreasing onto $(-\infty,\psi_{p,k}(k))$.
+Matej\'i\v{c}ka~\cite[Section~3.1, Remark~1]{Matejicka2018} already
+disproved this assertion for every $p\ge1$, $k>0$, by proving increase
+near zero and decrease on a terminal interval. The following gives a
+direct proof and the resulting image description; it does not assert
+uniqueness of the maximum.
+
+\begin{corollary}\label{cor:digamma}
+For every integer $p\ge1$ and real $k>0$, define
+\[
+ G_{p,k}(x)=\psi_{p,k}(x)
+      +\log\left(\exp\left(\frac1x-\frac1{x+(p+1)k}\right)-1\right),
+ \qquad U_{p,k}=\psi_{p,k}(k).
+\]
+Then
+\[
+ \lim_{x\to0^+}G_{p,k}(x)=U_{p,k},\qquad
+ \lim_{x\to0^+}G'_{p,k}(x)=\frac1{k^2}\sum_{j=1}^{p+1}\frac1{j^2}>0,
+ \qquad \lim_{x\to\infty}G_{p,k}(x)=-\infty.
+\]
+The function is neither nonincreasing nor nondecreasing. It attains a
+maximum $H_{p,k}>U_{p,k}$ and its image is $(-\infty,H_{p,k}]$.
+\end{corollary}
+\begin{proof}
+Put $\ell=(p+1)k$ and $\Delta(x)=1/x-1/(x+\ell)>0$. Since
+$\log(e^y-1)=y+\log(1-e^{-y})$ for $y>0$, cancellation of the pole gives
+\begin{equation}\label{eq:digamma-cancel}
+ G_{p,k}(x)=\frac{\log(pk)}{k}
+       -\sum_{j=1}^{p+1}\frac1{x+jk}+\log(1-e^{-\Delta(x)}).
+\end{equation}
+As $x\to0^+$, $\Delta(x)=1/x-1/\ell+O(x)$, so the last term tends to zero.
+The remaining sum gives $U_{p,k}=(\log(pk)-\sum_{j=1}^{p+1}j^{-1})/k$.
+Differentiating \eqref{eq:digamma-cancel} gives
+\[
+ G'_{p,k}(x)=\sum_{j=1}^{p+1}(x+jk)^{-2}
+                         +\frac{\Delta'(x)}{e^{\Delta(x)}-1}.
+\]
+Here $\Delta'(x)=-x^{-2}+(x+\ell)^{-2}$, and the last fraction tends to zero,
+because exponential decay in $1/x$ dominates $x^{-2}$.
+This proves the positive derivative limit and thus strict increase on
+some interval $(0,\varepsilon)$, with values exceeding $U_{p,k}$.
+At infinity $\Delta(x)\sim\ell/x^2$ and $\psi_{p,k}(x)\to\log(pk)/k$.
+Since $(e^y-1)/y\to1$ as $y\to0$,
+\[
+ G_{p,k}(x)=\frac{\log(pk)}{k}+\log\ell-2\log x+o(1)\to-\infty.
+\]
+Choose a value greater than $U_{p,k}$. The zero-endpoint limit and the
+limit at infinity put both tails below that value, so continuity gives
+a global maximum on a compact subinterval of $(0,\infty)$.
+The intermediate value theorem then gives the asserted image.
+Increase near zero excludes nonincrease; the limit at infinity excludes
+nondecrease.
+\end{proof}
+
+\section{Coverage and verification}
+The coverage below concerns finite $(p,k)$ functions as defined in
+\eqref{eq:psi}. Ordinary polygamma statements have a different
+infinite-sum limit; see \cite[Theorem 12]{Qi2022}.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.35\linewidth}p{.58\linewidth}@{}}
+\toprule
+Source item & Mathematical coverage\\
+\midrule
+\cite{Yin2022}, Conjecture 4.1 & Refuted-and-corrected by
+the Gao--Yang--Tian specialization and Theorem~\ref{thm:all};
+exact counterexample \eqref{eq:witness}. Prior proof cited.\\[3pt]
+\cite{Yin2022}, Theorem 1.1 & Monotonicity and open image refuted;
+correct finite image given in Theorem~\ref{thm:all}.
+Both inequalities in (1.10) hold by \eqref{eq:all} and \eqref{eq:lower}.\\[3pt]
+\cite{Yin2022}, Lemma 2.2 & Refuted-and-corrected by
+Proposition~\ref{prop:limit}.\\[3pt]
+\cite{Yin2022}, Section 4; \cite{Yin2018}, Theorem 1.4 and Lemma 2.6
+& Finite monotonicity and endpoint formulas corrected in
+Corollary~\ref{cor:four} and Proposition~\ref{prop:limit}.
+The lower inequalities follow from \eqref{eq:lower}; see also the
+four-factor witness \eqref{eq:four-witness}.\\[3pt]
+\cite{Yin2022}, introduction (1.8)--(1.9), and Remark 1.1
+& Prior proofs cited: ordinary-function decreases are
+\cite[Theorems 11--12]{Qi2022}; the endpoint limits do not commute
+(Corollary~\ref{cor:limits}).\\[3pt]
+\cite{Yin2022}, Lemma 2.1
+& Prior sequence-ratio lemma cited in that source; its validity is not
+contradicted by these counterexamples.\\[3pt]
+\cite{Yin2018}, Conjecture 4.1 and Remark 4.1
+& Refuted-and-corrected; prior proof cited:
+\cite[Section~3.1, Remark~1]{Matejicka2018}.
+Corollary~\ref{cor:digamma} adds the image $(-\infty,H_{p,k}]$.\\[3pt]
+\cite{Yin2018}, Remark 4.2
+& Its proposed application assumes the false conjecture;
+independent Nielsen-function bounds are not covered.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begingroup\raggedright
+The \href{https://github.com/the-omega-institute/trureturing/blob/c15bee0e5b7c49861cea51efc810a606dcceadf5/D5/S3/Analytic/SeriesInequalities/YinPolygammaMajorizationRefutation.lean}{pinned Lean source}
+contains the declarations \texttt{family\_failure} and \texttt{result}
+in the namespace
+\texttt{D5.S3.Analytic.}\allowbreak\texttt{SeriesInequalities.}\allowbreak
+\texttt{YinPolygammaMajorizationRefutation}.
+The former is a private lemma and proves both failures of weak monotonicity for the family in
+Corollary~\ref{cor:family}, for all $p\ge1$, $k>0$, $m\ge2$ and lengths
+$n=\ell+2$, $\ell\ge0$; the latter proves the negation of the full
+finite-function conjecture. The private lemmas \texttt{polygamma\_eq},
+\texttt{moment\_gap\_identity}, \texttt{strict\_moment\_gap},
+\texttt{ratio\_bounds}, \texttt{normalized\_atZero},
+\texttt{normalized\_atTop}, and \texttt{ratio\_endpoints} give, respectively,
+the finite derivative formula, moment identity, strict gap,
+neighboring-order bounds, normalized-sum limits and neighboring-order
+endpoint limits. The arbitrary-majorization theorem, attained-minimum
+image description, weighted-shift extension, quadratic tail formula,
+four-order consequence, noncommuting cutoff limits, cutoff-one
+unique minimum, sharp value \eqref{eq:sharp} and digamma image
+have the written proofs above.
+The accompanying \texttt{verify.py} checks the displayed
+rational counterexample, finite moment-gap identities, weighted and
+unweighted majorization examples, scaling identities, quadratic Taylor
+coefficients and digamma pole cancellations using exact rational
+arithmetic. A Taylor lower bound for the exponential also certifies a
+positive digamma derivative at rational parameters. Cutoff-one gap
+factorizations, logarithmic second derivatives and the sharp minimum
+are also checked by exact rational and quadratic-field identities. These finite
+checks supplement the proofs; their parameter ranges are recorded in
+\texttt{verification.json}. The four-factor witness and the Sturm counts use
+exact rational arithmetic in \texttt{verify\_shape.py}; their ranges are
+recorded in \texttt{shape-checks.json}.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Gao2010}
+Peng Gao, \emph{Some completely monotonic functions involving the
+polygamma functions}, arXiv:1012.0387v1, 2 December 2010,
+Theorem~1.2(2)(a), Section~3.
+\href{https://arxiv.org/abs/1012.0387v1}{arXiv:1012.0387v1}.
+
+\bibitem{Gao2019}
+Peng Gao, \emph{Some completely monotonic functions involving the
+polygamma functions}, Journal of Inequalities and Applications
+(2019), article 218, 20 August 2019, Theorem~1.1(2)(a).
+\href{https://doi.org/10.1186/s13660-019-2172-x}{doi:10.1186/s13660-019-2172-x}.
+
+\bibitem{YangTian2023}
+Zhen-Hang Yang and Jing-Feng Tian, \emph{Complete monotonicity involving
+the divided difference of polygamma functions}, Applicable Analysis
+and Discrete Mathematics \textbf{17}(1) (2023), 138--158,
+Theorem~5(ii), Lemma~10, Remark~11.
+\href{https://doi.org/10.2298/AADM210630007Y}{doi:10.2298/AADM210630007Y}.
+
+\bibitem{Yang2025}
+Zhen-Hang Yang, \emph{Extension of a complete monotonicity theorem
+with applications}, arXiv:2507.10954v1, 15 July 2025, Theorem~2.
+\href{https://arxiv.org/abs/2507.10954v1}{arXiv:2507.10954v1}.
+
+\bibitem{Yin2022}
+Li Yin, \emph{Monotonic properties for ratio of the generalized
+$(p,k)$-polygamma functions}, Journal of Mathematical Inequalities
+\textbf{16}(3) (2022), 915--921.
+\href{https://doi.org/10.7153/jmi-2022-16-62}{doi:10.7153/jmi-2022-16-62}.
+
+\bibitem{Yin2018}
+Li Yin, Li-Guo Huang, Zhi-Min Song and Xiang Kai Dou,
+\emph{Some monotonicity properties and inequalities for the generalized
+digamma and polygamma functions}, Journal of Inequalities and Applications
+(2018), article 249.
+\href{https://doi.org/10.1186/s13660-018-1844-2}{doi:10.1186/s13660-018-1844-2}.
+
+\bibitem{Qi2022}
+Feng Qi, \emph{Decreasing properties of two ratios defined by three and
+four polygamma functions}, Comptes Rendus Math\'ematique
+\textbf{360} (2022), 89--101.
+\href{https://doi.org/10.5802/crmath.296}{doi:10.5802/crmath.296}.
+
+\bibitem{Matejicka2018}
+Ladislav Matej\'i\v{c}ka, \emph{Notes on three conjectures involving the
+digamma and generalized digamma functions}, Journal of Inequalities
+and Applications (2018), article 342, published 12 December 2018.
+\href{https://doi.org/10.1186/s13660-018-1936-z}{doi:10.1186/s13660-018-1936-z}.
+\end{thebibliography}
+
+\medskip\noindent\small
+License: Creative Commons Attribution 4.0 International
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+\end{document}

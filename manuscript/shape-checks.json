@@ -1,0 +1,42 @@
+{
+  "method": "exact rational Sturm sequence, distinct roots on (0,infinity)",
+  "checks": [
+    {
+      "p": 2,
+      "R_max": 12,
+      "quadruples": 125,
+      "distinct_positive_derivative_roots_per_quotient": 1
+    },
+    {
+      "p": 3,
+      "R_max": 12,
+      "quadruples": 125,
+      "distinct_positive_derivative_roots_per_quotient": 1
+    },
+    {
+      "p": 4,
+      "R_max": 10,
+      "quadruples": 70,
+      "distinct_positive_derivative_roots_per_quotient": 1
+    },
+    {
+      "p": 6,
+      "R_max": 8,
+      "quadruples": 34,
+      "distinct_positive_derivative_roots_per_quotient": 1
+    },
+    {
+      "p": 10,
+      "R_max": 5,
+      "quadruples": 7,
+      "distinct_positive_derivative_roots_per_quotient": 1
+    }
+  ],
+  "four_factor_witness": {
+    "p": 1,
+    "k": 1,
+    "m": 4,
+    "Q(1)": "18974736/248486875",
+    "Q(2)": "3660250000/47717711587"
+  }
+}
